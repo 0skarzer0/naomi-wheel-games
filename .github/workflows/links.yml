@@ -11,5 +11,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: lycheeverse/lychee-action@v2
         with:
-          args: --no-progress --accept 200,206,429 --exclude '192\.168\.' --exclude '10\.0\.0\.' '**/*.md'
+          # github.com devuelve 503 cuando limita al runner: no es un enlace roto.
+          args: --no-progress --accept 200,206,429,503 --max-concurrency 4 --max-retries 4 --retry-wait-time 5 --exclude '192\.168\.' --exclude '10\.0\.0\.' '**/*.md'
           fail: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
