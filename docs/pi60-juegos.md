@@ -41,7 +41,7 @@ port propio, `dc-` juego de Dreamcast convertido con dc2naomi (`_dc2naomict` = m
 | `h-hangon_mame4all_naomi` | Hang-On (MAME4ALL) | ⚠️ lento en placa |
 | `h-konamigt_mame4all_naomi` | Konami GT (MAME4ALL) | ⚠️ lento en placa |
 | `h-ssprint_mame4all_naomi` | Super Sprint (MAME4ALL): pantalla completa con bilinear, volante analógico, sonido 11 kHz | ✅ 60 fps |
-| `h-outrunners_naomi` | OutRunners, port nativo ([estudio de OutRunners](https://github.com/0skarzer0/outrunners-port/blob/naomi/ports/naomi/docs/study.md)): imagen PowerVR2 a ~60 fps; sonido por el AICA aún sin probar (en pruebas) | 🧪 |
+| `h-outrunners_dcport` | OutRunners, port nativo ([estudio de OutRunners](https://github.com/0skarzer0/outrunners-port/blob/naomi/ports/naomi/docs/study.md)), fila «OutRunners (System32)» del menú: imagen PowerVR2 a ~60 fps; sonido por el AICA aún sin probar. Desde el 2026-12-03, `or_tiles1`: código de cheviman 1.4.3 y fondos desde un almacén de tiles (menos bajones al cambiar los colores de fase); la anterior en `/root/h-outrunners_dcport.prev.bin.gz` | 🧪 sin probar en placa |
 | `h-nesterse_naomi` | NesterDC SE v1.1 **compilado desde sus fuentes para NAOMI** ([dc2naomi/homebrew/nesterse](https://github.com/0skarzer0/dc2naomi/tree/main/homebrew/nesterse)), con los mismos ROMs en `NES/` (carpeta Arcade Ports incluida); perfil de mandos `nes`, VMU emulada (2026-11-26) | ✅ con sonido; START + volante derecha vuelve al explorador (2026-11-26) |
 
 ## Juegos de Dreamcast convertidos con [dc2naomi](https://github.com/0skarzer0/dc2naomi)
@@ -173,7 +173,7 @@ Dreamcast game converted with dc2naomi (`_dc2naomict` = Crazy Taxi cabinet contr
 | `h-hangon_mame4all_naomi` | Hang-On (MAME4ALL) | ⚠️ slow on the board |
 | `h-konamigt_mame4all_naomi` | Konami GT (MAME4ALL) | ⚠️ slow on the board |
 | `h-ssprint_mame4all_naomi` | Super Sprint (MAME4ALL): full screen with bilinear filtering, analogue wheel, 11 kHz sound | ✅ 60 fps |
-| `h-outrunners_naomi` | OutRunners, native port ([OutRunners study](https://github.com/0skarzer0/outrunners-port/blob/naomi/ports/naomi/docs/study.md)): PowerVR2 picture at ~60 fps; sound through the AICA not yet tested (being tested) | 🧪 |
+| `h-outrunners_dcport` | OutRunners, native port ([OutRunners study](https://github.com/0skarzer0/outrunners-port/blob/naomi/ports/naomi/docs/study.md)), menu row "OutRunners (System32)": PowerVR2 picture at ~60 fps; sound through the AICA not yet tested. Since 2026-12-03, `or_tiles1`: cheviman's 1.4.3 code and backgrounds from a tile store (fewer slowdowns when a stage's colours change); the previous one in `/root/h-outrunners_dcport.prev.bin.gz` | 🧪 not yet tried on the board |
 | `h-nesterse_naomi` | NesterDC SE v1.1 **built from its sources for the NAOMI** (dc2naomi/homebrew/nesterse), with the same ROMs in `NES/` (Arcade Ports folder included); `nes` control profile, emulated VMU (2026-11-26) | ✅ with sound; START + wheel right goes back to the file browser (2026-11-26) |
 
 #### Dreamcast games converted with [dc2naomi](https://github.com/0skarzer0/dc2naomi)
