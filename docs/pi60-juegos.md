@@ -41,9 +41,7 @@ port propio, `dc-` juego de Dreamcast convertido con dc2naomi (`_dc2naomict` = m
 | `h-hangon_mame4all_naomi` | Hang-On (MAME4ALL) | ⚠️ lento en placa |
 | `h-konamigt_mame4all_naomi` | Konami GT (MAME4ALL) | ⚠️ lento en placa |
 | `h-ssprint_mame4all_naomi` | Super Sprint (MAME4ALL): pantalla completa con bilinear, volante analógico, sonido 11 kHz | ✅ 60 fps |
-| `h-jvstest` | Prueba de entradas JVS (calibración de volante y pedales) | ✅ |
 | `h-outrunners_naomi` | OutRunners, port nativo ([estudio de OutRunners](https://github.com/0skarzer0/outrunners-port/blob/naomi/ports/naomi/docs/study.md)): imagen PowerVR2 a ~60 fps; sonido por el AICA aún sin probar (en pruebas) | 🧪 |
-| `h-nesterdc_naomi` | NesterDC 7.1 (emulador de NES, [dc2naomi/homebrew/nesterdc](https://github.com/0skarzer0/dc2naomi/tree/main/homebrew/nesterdc)) con 143 ROMs y menú propio; START + volante derecha vuelve al menú | ✅ |
 | `h-nesterse_naomi` | NesterDC SE v1.1 **compilado desde sus fuentes para NAOMI** ([dc2naomi/homebrew/nesterse](https://github.com/0skarzer0/dc2naomi/tree/main/homebrew/nesterse)), con los mismos ROMs en `NES/` (carpeta Arcade Ports incluida); perfil de mandos `nes`, VMU emulada (2026-11-26) | ✅ con sonido; START + volante derecha vuelve al explorador (2026-11-26) |
 
 ## Juegos de Dreamcast convertidos con [dc2naomi](https://github.com/0skarzer0/dc2naomi)
@@ -73,7 +71,7 @@ port propio, `dc-` juego de Dreamcast convertido con dc2naomi (`_dc2naomict` = m
 | `dc-tnnhh_dc2naomict` | TNN Motorsports Hardcore Heat (vídeos recodificados) | 🧪 |
 | `dc-txr2_dc2naomict` | Tokyo Xtreme Racer 2 (vídeos recodificados) | 🧪 |
 | `dc-msr_dc2naomict` | Metropolis Street Racer (audio a mono) | ✅ |
-| `dc-rush2049_dc2naomict` / `dc-rush2049_9_dc2naomict` | San Francisco Rush 2049: música en mono / 9 canciones intactas | 🧪 (en placa, tras START el menú va lento: sin resolver) |
+| `dc-rush2049_dc2naomict` | San Francisco Rush 2049 (música en mono) | 🧪 (en placa, tras START el menú va lento: sin resolver) |
 | `dc-mk64es_dc2naomict` | Mario Kart 64 (port de Dreamcast compilado con KallistiOS parcheada: [receta](https://github.com/0skarzer0/dc2naomi/tree/main/homebrew/mk64)): acelerador = A, freno = B, palanca adelante = salto/derrape, atrás = objeto, volante 2,5 veces más rápido; sin VMU todavía | ✅ (la versión con la palanca cambiada, del 2026-11-13 tarde, está en la carpeta `dc2naomi` del PC: la Pi estaba apagada) |
 | `dc-dkr_dc2naomict` | Diddy Kong Racing (port de Dreamcast de Bruceleeto compilado con KallistiOS parcheada: [dkr-naomi](https://github.com/0skarzer0/dkr-naomi)); mandos de Mario Kart 64 por ahora | ✅ la demo se ve y suena bien (2026-11-26); sin probar jugando |
 | `dc-gens4all_dc2naomict` | Gens4All 4.3 (emulador de Mega Drive de TapamN) **compilado para NAOMI**: [gens4all-naomi](https://github.com/0skarzer0/gens4all-naomi); 85 ROMs del usuario en dos listas (coches / top); mandos `nes` (acelerador = B, freno = A, acelerador + freno a la vez = C, START pulsado 2 s = volver a la lista) (2026-11-26) | ✅ sonido, mandos, fondos y cursor de la lista (2026-12-01). Sonic visible (2026-12-02); START largo para volver a la lista ✅ (2026-12-02); pedales B / A / los dos C ✅. Versión 1.0 (2026-12-02); OutRun, Hang-On y Monaco GP con fallos del emulador |
@@ -85,7 +83,7 @@ port propio, `dc-` juego de Dreamcast convertido con dc2naomi (`_dc2naomict` = m
 
 En `/boot/roms/` hay además un fichero sin fila en el CSV (no sale en el menú): `initiald_exp_reva_vcard.bin.gz`,
 versión de prueba. Borrados el 2026-12-02 a petición del usuario: `daytona_native_naomi`, `dc-mk64_dc2naomict`,
-`dc-mk64dbg_dc2naomict` (queda `dc-mk64es`), `h-ssprint_nosound_mame4all_naomi` y la partida
+`dc-mk64dbg_dc2naomict` (queda `dc-mk64es`), `h-ssprint_nosound_mame4all_naomi`, `h-jvstest`, `h-nesterdc_naomi`, `dc-rush2049_9_dc2naomict` (con su `.vmu`) y la partida
 `dc-jmsx2000_dc2naomict.vmu`, que estaba dañada (sustituida por una vacía de `vmutool.py format`; la partición `/boot` se puso en solo lectura; reparada con
 `fsck.vfat -a` tras desmontarla).
 
@@ -175,9 +173,7 @@ Dreamcast game converted with dc2naomi (`_dc2naomict` = Crazy Taxi cabinet contr
 | `h-hangon_mame4all_naomi` | Hang-On (MAME4ALL) | ⚠️ slow on the board |
 | `h-konamigt_mame4all_naomi` | Konami GT (MAME4ALL) | ⚠️ slow on the board |
 | `h-ssprint_mame4all_naomi` | Super Sprint (MAME4ALL): full screen with bilinear filtering, analogue wheel, 11 kHz sound | ✅ 60 fps |
-| `h-jvstest` | JVS input test (wheel and pedal calibration) | ✅ |
 | `h-outrunners_naomi` | OutRunners, native port ([OutRunners study](https://github.com/0skarzer0/outrunners-port/blob/naomi/ports/naomi/docs/study.md)): PowerVR2 picture at ~60 fps; sound through the AICA not yet tested (being tested) | 🧪 |
-| `h-nesterdc_naomi` | NesterDC 7.1 (NES emulator, dc2naomi/homebrew/nesterdc) with 143 ROMs and its own menu; START + wheel right goes back to the menu | ✅ |
 | `h-nesterse_naomi` | NesterDC SE v1.1 **built from its sources for the NAOMI** (dc2naomi/homebrew/nesterse), with the same ROMs in `NES/` (Arcade Ports folder included); `nes` control profile, emulated VMU (2026-11-26) | ✅ with sound; START + wheel right goes back to the file browser (2026-11-26) |
 
 #### Dreamcast games converted with [dc2naomi](https://github.com/0skarzer0/dc2naomi)
@@ -207,7 +203,7 @@ Dreamcast game converted with dc2naomi (`_dc2naomict` = Crazy Taxi cabinet contr
 | `dc-tnnhh_dc2naomict` | TNN Motorsports Hardcore Heat (re-encoded videos) | 🧪 |
 | `dc-txr2_dc2naomict` | Tokyo Xtreme Racer 2 (re-encoded videos) | 🧪 |
 | `dc-msr_dc2naomict` | Metropolis Street Racer (mono audio) | ✅ |
-| `dc-rush2049_dc2naomict` / `dc-rush2049_9_dc2naomict` | San Francisco Rush 2049: mono music / 9 untouched songs | 🧪 (on the board the menu after START is slow: unsolved) |
+| `dc-rush2049_dc2naomict` | San Francisco Rush 2049 (mono music) | 🧪 (on the board the menu after START is slow: unsolved) |
 | `dc-mk64es_dc2naomict` | Mario Kart 64 (Dreamcast port built with a patched KallistiOS: [recipe](https://github.com/0skarzer0/dc2naomi/tree/main/homebrew/mk64)): accelerator = A, brake = B, shifter forward = hop/drift, back = item, wheel 2.5 times faster; no VMU yet | ✅ (the version with the changed shifter, from late 2026-11-13, is in the PC's `dc2naomi` folder: the Pi was off) |
 | `dc-dkr_dc2naomict` | Diddy Kong Racing (Bruceleeto's Dreamcast port built with a patched KallistiOS: [dkr-naomi](https://github.com/0skarzer0/dkr-naomi)); Mario Kart 64 controls for now | ✅ the demo looks and sounds right (2026-11-26); not tried playing yet |
 | `dc-gens4all_dc2naomict` | Gens4All 4.3 (TapamN's Mega Drive emulator) **built for the NAOMI**: [gens4all-naomi](https://github.com/0skarzer0/gens4all-naomi); 85 of the user's ROMs in two lists (racing / top); `nes` controls (gas = B, brake = A, gas + brake together = C, START held 2 s = back to the list) (2026-11-26) | ✅ sound, controls, backgrounds and list cursor (2026-12-01). Sonic visible (2026-12-02); long START back to the list ✅ (2026-12-02); pedals B / A / both C ✅. Version 1.0 (2026-12-02); OutRun, Hang-On and Monaco GP glitch (emulator limitation) |
@@ -219,7 +215,7 @@ Dreamcast game converted with dc2naomi (`_dc2naomict` = Crazy Taxi cabinet contr
 
 `/boot/roms/` also holds one file without a CSV row (not in the menu): `initiald_exp_reva_vcard.bin.gz`, a test
 version. Deleted on 2026-12-02 at the user's request: `daytona_native_naomi`, `dc-mk64_dc2naomict`,
-`dc-mk64dbg_dc2naomict` (`dc-mk64es` stays), `h-ssprint_nosound_mame4all_naomi` and the
+`dc-mk64dbg_dc2naomict` (`dc-mk64es` stays), `h-ssprint_nosound_mame4all_naomi`, `h-jvstest`, `h-nesterdc_naomi`, `dc-rush2049_9_dc2naomict` (with its `.vmu`) and the
 `dc-jmsx2000_dc2naomict.vmu` save, which was damaged (replaced with a blank one from `vmutool.py format`; the `/boot` partition went read-only; repaired with
 `fsck.vfat -a` after unmounting it).
 
