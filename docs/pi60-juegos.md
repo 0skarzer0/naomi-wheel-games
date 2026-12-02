@@ -86,7 +86,7 @@ port propio, `dc-` juego de Dreamcast convertido con dc2naomi (`_dc2naomict` = m
 En `/boot/roms/` hay además un fichero sin fila en el CSV (no sale en el menú): `initiald_exp_reva_vcard.bin.gz`,
 versión de prueba. Borrados el 2026-12-02 a petición del usuario: `daytona_native_naomi`, `dc-mk64_dc2naomict`,
 `dc-mk64dbg_dc2naomict` (queda `dc-mk64es`), `h-ssprint_nosound_mame4all_naomi` y la partida
-`dc-jmsx2000_dc2naomict.vmu`, que estaba dañada (la partición `/boot` se puso en solo lectura; reparada con
+`dc-jmsx2000_dc2naomict.vmu`, que estaba dañada (sustituida por una vacía de `vmutool.py format`; la partición `/boot` se puso en solo lectura; reparada con
 `fsck.vfat -a` tras desmontarla).
 
 ## Free play y attract sin sonido en todas las imágenes (2026-11-13)
@@ -220,7 +220,7 @@ Dreamcast game converted with dc2naomi (`_dc2naomict` = Crazy Taxi cabinet contr
 `/boot/roms/` also holds one file without a CSV row (not in the menu): `initiald_exp_reva_vcard.bin.gz`, a test
 version. Deleted on 2026-12-02 at the user's request: `daytona_native_naomi`, `dc-mk64_dc2naomict`,
 `dc-mk64dbg_dc2naomict` (`dc-mk64es` stays), `h-ssprint_nosound_mame4all_naomi` and the
-`dc-jmsx2000_dc2naomict.vmu` save, which was damaged (the `/boot` partition went read-only; repaired with
+`dc-jmsx2000_dc2naomict.vmu` save, which was damaged (replaced with a blank one from `vmutool.py format`; the `/boot` partition went read-only; repaired with
 `fsck.vfat -a` after unmounting it).
 
 #### Free play and silent attract in every image (2026-11-13)
