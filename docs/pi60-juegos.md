@@ -26,9 +26,7 @@ port propio, `dc-` juego de Dreamcast convertido con dc2naomi (`_dc2naomict` = m
 | `n2-club_kart_european_session-[840-0062]` | Club Kart European Session | ✅ |
 | `n2-the_king_of_route66-[840-0087]` | The King of Route 66 | ⚠️ funcionaba, pero el 2026-11-13 el fichero no pasa `pigz -t` (gzip incompleto): hay que volver a copiarlo desde un volcado bueno |
 | `n2-wild_riders-[840-0046]` | Wild Riders | ✅ |
-| `n2-initial_d_export_rev.a`, `_2_export`, `_3_export` | Initial D Arcade Stage 1, 2 y 3 (Export) | ⚠️ piden lector de tarjetas; la Rev A se cuelga en el attract después de jugar una partida (ver nota de abajo) |
-| `n2-initiald_exp_reva_ct` | Initial D Rev A con parche de cambio y CARD R/W apagado por defecto | 🧪 ([naomi-ct-patches](https://github.com/0skarzer0/naomi-ct-patches/tree/main/initial-d)) |
-| `initiald_exp_reva_vcard` (sin fila en el CSV de la web hasta que el usuario la añada) | Initial D Rev A con parche de cambio, **lector de tarjetas virtual** y free play | 🧪 arranca en placa y habla con el juego sin errores (36-56 paquetes, 0 NAK); falta comprobar que da y graba la tarjeta ([card-reader](https://github.com/0skarzer0/naomi-ct-patches/tree/main/card-reader)) |
+| `initiald_exp_reva_vcard`, `initiald2_exp_vcard`, `initiald3_exp_vcard` (+ `.card`) | Initial D Arcade Stage 1, 2 y 3 (Export) con controles del mueble Crazy Taxi, **lector de tarjetas virtual** (la tarjeta en el `.card`) y free play | ✅ crean, guardan, leen y actualizan la tarjeta cargando desde la web (2026-12-09) ([naomi-ct-patches](https://github.com/0skarzer0/naomi-ct-patches/tree/main/card-reader)) |
 | `aw-faster_than_speed_AW10` | Faster Than Speed | ✅ |
 | `aw-maximum_speed_AW09` | Maximum Speed | ✅ |
 
@@ -83,8 +81,8 @@ port propio, `dc-` juego de Dreamcast convertido con dc2naomi (`_dc2naomict` = m
 | `h-or37_dc2naomict` | OutRun 2006 Coast 2 Coast, demo de ArkRetro v37: 4 de sus 28 canciones largas (las demás suenan como una de esas cuatro) | 🧪 |
 | `h-orc2c8_dc2naomict` | OutRun 2006 Coast 2 Coast "Turbo v3" de ArkRetro **compilado desde sus fuentes para NAOMI** ([dc2naomi/homebrew/orc2cdc](https://github.com/0skarzer0/dc2naomi/tree/main/homebrew/orc2cdc)): 30 fps fijos, 32 MB de RAM, sin vídeos ni OutRunners, con el taxi, 8 canciones largas a 22 kHz, rayas de la carretera más lejos, reflejo del escenario y sombras sobre la carrocería, cristales transparentes, cambio de marchas en la palanca ([medidas](https://github.com/0skarzer0/dc2naomi/blob/main/homebrew/orc2cdc/MEDIDAS.md)) | 🧪 |
 
-En `/boot/roms/` hay además un fichero sin fila en el CSV (no sale en el menú): `initiald_exp_reva_vcard.bin.gz`,
-versión de prueba. Borrados el 2026-12-02 a petición del usuario: `daytona_native_naomi`, `dc-mk64_dc2naomict`,
+Borrados el 2026-12-10 a petición del usuario: los volcados originales de Initial D 1, 2 y 3 y `n2-initiald_exp_reva_ct`
+(solo quedan las versiones CT con tarjeta). Borrados el 2026-12-02 a petición del usuario: `daytona_native_naomi`, `dc-mk64_dc2naomict`,
 `dc-mk64dbg_dc2naomict` (queda `dc-mk64es`), `h-ssprint_nosound_mame4all_naomi`, `h-jvstest`, `h-nesterdc_naomi`, `dc-rush2049_9_dc2naomict` (con su `.vmu`) y la partida
 `dc-jmsx2000_dc2naomict.vmu`, que estaba dañada (sustituida por una vacía de `vmutool.py format`; la partición `/boot` se puso en solo lectura; reparada con
 `fsck.vfat -a` tras desmontarla).
@@ -160,9 +158,7 @@ Dreamcast game converted with dc2naomi (`_dc2naomict` = Crazy Taxi cabinet contr
 | `n2-club_kart_european_session-[840-0062]` | Club Kart European Session | ✅ |
 | `n2-the_king_of_route66-[840-0087]` | The King of Route 66 | ⚠️ it worked, but on 2026-11-13 the file fails `pigz -t` (incomplete gzip): it has to be copied again from a good dump |
 | `n2-wild_riders-[840-0046]` | Wild Riders | ✅ |
-| `n2-initial_d_export_rev.a`, `_2_export`, `_3_export` | Initial D Arcade Stage 1, 2 and 3 (Export) | ⚠️ they ask for a card reader; Rev A hangs in attract mode after playing a game (see the note below) |
-| `n2-initiald_exp_reva_ct` | Initial D Rev A with the shift patch and CARD R/W off by default | 🧪 ([naomi-ct-patches](https://github.com/0skarzer0/naomi-ct-patches/tree/main/initial-d)) |
-| `initiald_exp_reva_vcard` (no row in the web CSV until the user adds it) | Initial D Rev A with the shift patch, **virtual card reader** and free play | 🧪 boots on the board and talks to the game without errors (36-56 packets, 0 NAK); it remains to check that it issues and writes the card ([card-reader](https://github.com/0skarzer0/naomi-ct-patches/tree/main/card-reader)) |
+| `initiald_exp_reva_vcard`, `initiald2_exp_vcard`, `initiald3_exp_vcard` (+ `.card`) | Initial D Arcade Stage 1, 2 and 3 (Export) with Crazy Taxi cabinet controls, **virtual card reader** (the card lives in the `.card`) and free play | ✅ they issue, save, read and update the card when loaded from the web page (2026-12-09) ([naomi-ct-patches](https://github.com/0skarzer0/naomi-ct-patches/tree/main/card-reader)) |
 | `aw-faster_than_speed_AW10` | Faster Than Speed | ✅ |
 | `aw-maximum_speed_AW09` | Maximum Speed | ✅ |
 
@@ -217,8 +213,8 @@ Dreamcast game converted with dc2naomi (`_dc2naomict` = Crazy Taxi cabinet contr
 | `h-or37_dc2naomict` | OutRun 2006 Coast 2 Coast, ArkRetro's demo v37: 4 of its 28 long songs (the others play as one of those four) | 🧪 |
 | `h-orc2c8_dc2naomict` | OutRun 2006 Coast 2 Coast "Turbo v3" by ArkRetro **built from its sources for the NAOMI** (dc2naomi/homebrew/orc2cdc): locked 30 fps, 32 MB of RAM, no movies or OutRunners, taxi included, 8 long songs at 22 kHz, road lines further away, scenery reflection and road shadows on the body, see-through glass, gear shift on the lever | 🧪 |
 
-`/boot/roms/` also holds one file without a CSV row (not in the menu): `initiald_exp_reva_vcard.bin.gz`, a test
-version. Deleted on 2026-12-02 at the user's request: `daytona_native_naomi`, `dc-mk64_dc2naomict`,
+Deleted on 2026-12-10 at the user's request: the original Initial D 1, 2 and 3 dumps and `n2-initiald_exp_reva_ct`
+(only the CT versions with a card remain). Deleted on 2026-12-02 at the user's request: `daytona_native_naomi`, `dc-mk64_dc2naomict`,
 `dc-mk64dbg_dc2naomict` (`dc-mk64es` stays), `h-ssprint_nosound_mame4all_naomi`, `h-jvstest`, `h-nesterdc_naomi`, `dc-rush2049_9_dc2naomict` (with its `.vmu`) and the
 `dc-jmsx2000_dc2naomict.vmu` save, which was damaged (replaced with a blank one from `vmutool.py format`; the `/boot` partition went read-only; repaired with
 `fsck.vfat -a` after unmounting it).
